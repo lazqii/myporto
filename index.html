@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description"
+    content="Gilang Rizqi Ramadhan (@lazqii) — Software Engineer. Mobile (Flutter), Web (Laravel & JS) & Machine Learning (CNN)." />
+  <title>Gilang (@lazqii) • Foto dan Video Instagram</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="ig-body">
+
+  <!-- ============================================================ -->
+  <!-- 1. DESKTOP LEFT SLIM SIDEBAR (ICON-ONLY SEPERTI IG WEB)      -->
+  <!-- ============================================================ -->
+  <aside class="desktop-sidebar" aria-label="Navigasi Utama">
+    <div class="sidebar-top">
+      <a href="#" class="sidebar-logo" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <nav class="sidebar-menu">
+        <a href="#" class="sidebar-link active" title="Beranda">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" />
+          </svg>
+        </a>
+
+        <a href="https://spaceshooter.lazqii.my.id" target="_blank" rel="noopener" class="sidebar-link"
+          title="Mainkan Space Defender">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="4" ry="4"></rect>
+            <line x1="2" y1="8" x2="22" y2="8"></line>
+            <line x1="8" y1="2" x2="6" y2="8"></line>
+            <line x1="16" y1="2" x2="14" y2="8"></line>
+            <polygon points="10 11 16 14.5 10 18 10 11" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </a>
+
+        <a href="javascript:void(0)" id="desktopMsgBtn" class="sidebar-link" title="Kirim Pesan / Salin Email">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </a>
+
+        <a href="javascript:void(0)" id="desktopSearchBtn" class="sidebar-link" title="Cari Proyek">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+
+        <a href="javascript:void(0)" id="desktopNotifBtn" class="sidebar-link notif-dot" title="Notifikasi">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </a>
+
+        <a href="https://github.com/lazqii" target="_blank" rel="noopener" class="sidebar-link" title="GitHub @lazqii">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </a>
+
+        <a href="https://linkedin.com/in/lazqii-b7053324a" target="_blank" rel="noopener" class="sidebar-link"
+          title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+        </a>
+
+        <a href="#" class="sidebar-link active-profile" title="Profil @lazqii">
+          <div class="sidebar-avatar-wrap">
+            <img src="assets/profile-placeholder.png" alt="lazqii" class="sidebar-avatar-img" />
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="sidebar-link" id="desktopMoreBtn" title="Salin Email">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- 2. MOBILE TOP APP BAR (HANYA MUNCUL DI PERANGKAT MOBILE)     -->
+  <!-- ============================================================ -->
+  <header class="mobile-top-bar" aria-label="Navigasi Seluler">
+    <button class="icon-btn-app" id="mobileBackBtn" title="Kembali" aria-label="Kembali">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </button>
+
+    <div class="top-username">
+      <span>lazqii</span>
+    </div>
+
+    <div class="top-right-actions">
+      <button class="icon-btn-app" id="mobileBellBtn" title="Notifikasi" aria-label="Notifikasi">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn-app" id="mobileMenuBtn" title="Menu Opsi" aria-label="Opsi">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <circle cx="12" cy="5" r="2"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+          <circle cx="12" cy="19" r="2"></circle>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- 3. MAIN CONTENT WRAPPER                                      -->
+  <!-- ============================================================ -->
+  <main class="main-content-layout">
+    <div class="profile-container">
+
+      <!-- TOP COMPACT BLOCK (HEADER + 2 FULL-WIDTH BUTTONS + HIGHLIGHTS) -->
+      <div class="profile-top-wrapper">
+
+        <!-- PROFILE HEADER AREA -->
+        <section class="profile-header-section" aria-label="Informasi Akun">
+
+          <!-- Left: Avatar -->
+          <div class="header-avatar-col">
+            <div class="profile-story-ring" id="avatarStoryTrigger" role="button" tabindex="0" title="Putar Sorotan">
+              <div class="avatar-ring-inner">
+                <img src="assets/profile-placeholder.png" alt="Gilang Rizqi Ramadhan" class="profile-avatar-img" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Username, Name, Stats, Bio & Social Proof -->
+          <div class="header-info-col">
+
+            <!-- Row 1: Username + 3 dots -->
+            <div class="header-top-row">
+              <h1 class="account-username">lazqii</h1>
+              <button class="btn-desktop-dots" id="desktopDotsBtn" title="Salin Tautan Profil">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <circle cx="5" cy="12" r="1.8"></circle>
+                  <circle cx="12" cy="12" r="1.8"></circle>
+                  <circle cx="19" cy="12" r="1.8"></circle>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Row 2: Display Name (Di atas stats seperti di screenshot) -->
+            <div class="bio-display-name">Gilang</div>
+
+            <!-- Row 3: Stats -->
+            <ul class="account-stats-row">
+              <li class="stat-item"><strong class="stat-count">6</strong> postingan</li>
+              <li class="stat-item"><strong class="stat-count">462</strong> pengikut</li>
+              <li class="stat-item"><strong class="stat-count">573</strong> mengikuti</li>
+            </ul>
+
+            <!-- Row 4: Bio Details & Social Proof -->
+            <div class="account-bio-area">
+              <div class="bio-subtitle">Software Engineer</div>
+              <div class="bio-text" id="bioText">one day...</div>
+              <button class="btn-translate" id="translateBtn">Lihat terjemahan</button>
+
+              <!-- Bio Link -->
+              <div class="bio-link-line">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <a href="https://www.linkedin.com/in/lazqii-b7053324a" target="_blank" rel="noopener"
+                  class="link-anchor">
+                  www.linkedin.com/in/lazqii-b7053324a
+                </a>
+              </div>
+
+              <!-- Social Proof Followed by -->
+              <div class="social-proof-line">
+                <div class="overlap-avatars">
+                  <img src="assets/follower-1.svg" alt="Follower" class="avatar-mini" />
+                  <img src="assets/follower-2.svg" alt="Follower" class="avatar-mini" />
+                  <img src="assets/follower-3.svg" alt="Follower" class="avatar-mini" />
+                </div>
+                <div class="social-proof-text">
+                  Diikuti oleh <strong>googlegemini</strong>, <strong>hearts2hearts</strong>, dan <strong>4
+                    lainnya</strong>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Row Bottom: 2 Tombol Sejajar 50% : 50% (Mengikuti ⌄ | Kirim pesan) -->
+          <div class="account-action-buttons">
+            <button class="btn-action-ig btn-following" id="followBtn">
+              <span>Mengikuti</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <button class="btn-action-ig btn-message" id="messageBtn">
+              Kirim pesan
+            </button>
+          </div>
+
+        </section>
+
+        <!-- STORY HIGHLIGHTS (SOROTAN) -->
+        <section class="highlights-section" aria-label="Sorotan Cerita">
+          <div class="highlights-scroll-wrapper" id="highlightsScroll">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FEED NAVIGATION TABS (ICON-ONLY DENGAN GARIS BAWAH PUTIH) -->
+      <nav class="feed-tabs-row" aria-label="Tab Postingan">
+        <!-- Tab 1: POSTINGAN (Active) -->
+        <button class="feed-tab-btn active" id="tabGrid" data-tab="grid" title="Postingan">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="1"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Tab 2: REELS / GAME -->
+        <button class="feed-tab-btn" id="tabRepost" data-tab="repost" title="Reels">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+            <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+            <line x1="8.5" y1="3" x2="6.5" y2="8.5"></line>
+            <line x1="15.5" y1="3" x2="13.5" y2="8.5"></line>
+            <polygon points="10 11.5 15.5 14.75 10 18 10 11.5" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </button>
+
+        <!-- Tab 3: DITANDAI -->
+        <button class="feed-tab-btn" id="tabTagged" data-tab="tagged" title="Ditandai">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="17" rx="3" ry="3"></rect>
+            <circle cx="12" cy="11" r="3"></circle>
+            <path d="M7.5 21v-1.5a4.5 4.5 0 0 1 9 0V21"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- FEED GRID (4 COLUMNS ON DESKTOP, 3 COLUMNS ON MOBILE, 4:5 RATIO) -->
+      <section class="feed-grid-area" id="feedGrid" aria-label="Grid Postingan">
+        <!-- Rendered dynamically by app.js -->
+      </section>
+
+      <!-- DESKTOP FOOTER -->
+      <footer class="desktop-footer">
+        <div class="footer-nav-links">
+          <a href="https://spaceshooter.lazqii.my.id" target="_blank" rel="noopener">Space Defender</a>
+          <a href="https://github.com/lazqii" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/lazqii-b7053324a" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="javascript:void(0)" id="footerEmailBtn">Email Pengembang</a>
+        </div>
+        <div class="footer-meta">
+          &copy; 2026 INSTAGRAM FROM GILANG RIZQI RAMADHAN (@lazqii)
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- 4. MOBILE BOTTOM NAVIGATION BAR (HANYA MUNCUL DI HP)         -->
+  <!-- ============================================================ -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Bawah">
+    <button class="bottom-nav-btn" id="navHome" title="Beranda">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <path d="M12 2.1 1 12h3v9h6v-6h4v6h6v-9h3L12 2.1zm0 2.69 6 5.4V19h-2v-6H8v6H6v-8.81l6-5.4z" />
+      </svg>
+    </button>
+
+    <button class="bottom-nav-btn" id="navSearch" title="Cari">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+
+    <a href="https://spaceshooter.lazqii.my.id" target="_blank" rel="noopener" class="bottom-nav-btn"
+      title="Mainkan Space Defender">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+    </a>
+
+    <button class="bottom-nav-btn" id="navReels" title="Sorotan">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon
+          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+        </polygon>
+      </svg>
+    </button>
+
+    <button class="bottom-nav-btn active-profile" id="navProfile" title="Profil">
+      <div class="bottom-avatar-circle">
+        <img src="assets/profile-placeholder.png" alt="Profile" class="bottom-avatar-img" />
+      </div>
+    </button>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- 5. INTERACTIVE POST DETAIL MODAL                             -->
+  <!-- ============================================================ -->
+  <div id="postModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-close-outside" id="modalCloseOutsideBtn" title="Tutup">&times;</div>
+
+    <div class="post-dialog-container" id="postModalContainer">
+
+      <!-- Mobile Post Header -->
+      <div class="modal-mobile-header">
+        <button class="modal-mobile-back" id="modalMobileBackBtn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <span class="modal-mobile-title">Postingan</span>
+        <div style="width: 24px;"></div>
+      </div>
+
+      <!-- Left / Top Column: Media Carousel -->
+      <div class="dialog-media-col" id="dialogMediaCol"></div>
+
+      <!-- Right / Bottom Column: Account, Caption, Case Study -->
+      <div class="dialog-info-col" id="dialogInfoCol"></div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 6. INTERACTIVE STORY VIEWER MODAL                            -->
+  <!-- ============================================================ -->
+  <div id="storyViewer" class="story-viewer-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="story-phone-shell" id="storyPhoneShell">
+
+      <!-- Progress Bar Segments -->
+      <div class="story-progress-wrapper" id="storyProgressWrapper"></div>
+
+      <!-- Story Header Bar -->
+      <div class="story-header-bar">
+        <div class="story-user-group">
+          <img src="assets/profile-placeholder.png" alt="lazqii" class="story-avatar-mini" />
+          <span class="story-username-text">lazqii</span>
+          <span class="story-time-stamp" id="storyTimeAgo">1d</span>
+        </div>
+        <button id="storyCloseBtn" class="story-close-button" aria-label="Tutup">&times;</button>
+      </div>
+
+      <!-- Tap Zones for Prev / Next -->
+      <div class="story-tap-zone story-tap-left" id="storyTapLeft" title="Sebelumnya"></div>
+      <div class="story-tap-zone story-tap-right" id="storyTapRight" title="Selanjutnya"></div>
+
+      <!-- Story Content Body -->
+      <div class="story-content-body" id="storyContentBody"></div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 7. TOAST NOTIFICATION                                        -->
+  <!-- ============================================================ -->
+  <div id="toastMsg" class="toast-popup" role="status" aria-live="polite">
+    Tautan disalin ke papan klip!
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/posts-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
