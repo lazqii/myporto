@@ -128,6 +128,136 @@ const HIGHLIGHTS_DATA = [
 ];
 
 const POSTS_DATA = [
+  //feed bio
+  {
+    id: "profile-card",
+    isPinned: true,
+    isCarousel: true,
+    likes: 138,
+    date: "5 HARI LALU",
+    title: "Gilang Rizqi Ramadhan // Tech Profile",
+    shortDesc: "Profil resmi, ringkasan keahlian, dan fokus rekayasa perangkat lunak.",
+    thumbnailType: "profile-art",
+    slides: [
+      {
+        type: "infographic",
+        title: "Gilang Rizqi Ramadhan",
+        subtitle: "D4 Teknik Informatika — Politeknik Negeri Jember",
+        tagline: "Software Engineer · Mobile, Web & Machine Learning",
+        items: [
+          { label: "Mobile Dev", desc: "Flutter, Dart, Provider, REST API, TFLite" },
+          { label: "Web Backend/Fullstack", desc: "Laravel, PHP, MySQL, JavaScript, Tailwind" },
+          { label: "Machine Learning", desc: "Python, TensorFlow, Keras, CNN, OpenCV" },
+          { label: "Tools & Deploy", desc: "Git, Laragon, Google Colab, Vercel, Netlify" }
+        ]
+      }
+    ],
+    details: {
+      background: "Kompilasi profil profesional dan fokus rekayasa teknologi saya. Berfokus pada integrasi model Machine Learning ke dalam ekosistem aplikasi mobile (Edge AI) dan pembangunan web application terstruktur.",
+      features: [
+        "Penguasaan multi-platform development dengan Flutter untuk iOS & Android",
+        "Arsitektur backend modular dengan Laravel dan database relasional teroptimasi",
+        "Riset terapan Convolutional Neural Network (CNN) untuk computer vision",
+        "Komitmen pada performa tinggi, clean architecture, dan pengalaman pengguna yang halus"
+      ],
+      role: "Software Engineer & Tech Enthusiast yang merancang sistem dari tahap riset data, perancangan antarmuka, hingga deployment ke cloud.",
+      hashtags: ["#SoftwareEngineer", "#MobileDeveloper", "#Flutter", "#Laravel", "#MachineLearning", "#PoliteknikNegeriJember"],
+      ctaButton: {
+        text: "Kirim Pesan via Email",
+        action: "copyEmail"
+      }
+    }
+  },
+
+  //feed herba nusantara
+  {
+    id: "herba-nusantara",
+    title: "Herba Nusantara — Ensiklopedia Tanaman Obat",
+    thumbnailType: "herba-art",
+    isCarousel: true,
+    likes: 84,
+    date: "JULI 2026",
+    description:
+      "Aplikasi mobile untuk mengenali dan mendokumentasikan tanaman herbal Indonesia secara offline & real-time menggunakan CNN MobileNetV2 (TensorFlow Lite), dilengkapi web admin untuk CRUD data tanaman serta pembaruan model AI secara Over-The-Air (OTA).",
+    techStack: ["Flutter", "Dart", "Python", "TensorFlow Lite", "MobileNetV2 (CNN)"],
+    skills: [
+      "Mobile Development",
+      "Computer Vision",
+      "Image Classification",
+      "AI Integration",
+      "UI/UX Design"
+    ],
+    githubUrl: "https://github.com/lazqii/herba-nusantara-mobile.git",
+    slides: [
+      { image: "assets/herba-nusantara/herba-nusantara-1.webp" },
+      { image: "assets/herba-nusantara/herba-nusantara-2.webp" },
+      { image: "assets/herba-nusantara/herba-nusantara-3.webp" },
+      { image: "assets/herba-nusantara/herba-nusantara-4.webp" }
+    ]
+  },
+
+  //feed my enviro
+  {
+    id: "myenviro-app",
+    title: "My Enviro — Customer Mobile App",
+    thumbnailType: "enviro-art",
+    isCarousel: true,
+    likes: 1067,
+    date: "DESEMBER 2025",
+    description:
+      "Aplikasi mobile pelanggan yang dikembangkan selama program magang untuk mempermudah akses layanan lingkungan, pemesanan layanan, pelacakan status secara real-time, dan riwayat transaksi pengguna.",
+    techStack: ["Flutter", "Dart", "REST API", "Firebase"],
+    skills: [
+      "Mobile Development",
+      "REST API Integration",
+      "State Management",
+      "UI/UX Implementation"
+    ],
+    // githubUrl: "https://github.com/lazqii",
+    slides: [
+      { image: "assets/my-enviro/my-enviro-1.webp" },
+      { image: "assets/my-enviro/my-enviro-2.webp" },
+      { image: "assets/my-enviro/my-enviro-3.webp" },
+      { image: "assets/my-enviro/my-enviro-4.webp" },
+    ]
+  },
+
+  //feed internify
+  {
+    id: "internify",
+    title: "Internify — Mobile Internship Platform",
+    thumbnailType: "internify-art",
+    isCarousel: true,
+    likes: 59,
+    date: "2025",
+    description:
+      "Aplikasi mobile hasil pengembangan tim untuk memfasilitasi pencarian, pendaftaran, serta pemantauan aktivitas magang mahasiswa dalam satu platform terintegrasi.",
+    techStack: ["Flutter", "Dart", "REST API", "Laravel"],
+    skills: [
+      "Team Collaboration",
+      "Mobile Development",
+      "API Consumption",
+      "Git Workflow"
+    ],
+    githubUrl: "https://github.com/lazqii",
+    slides: [
+      // Hapus slide teks di bawah dan aktifkan baris image berikut setelah PNG siap:
+      // { image: "assets/projects/internify-1.png" },
+      // { image: "assets/projects/internify-2.png" },
+      // { image: "assets/projects/internify-3.png" },
+      {
+        badge: "TEAM MOBILE PROJECT",
+        title: "Internify",
+        subtitle: "Aplikasi Manajemen & Informasi Magang",
+        items: [
+          { label: "Pengembangan", desc: "Kolaborasi tim menggunakan Flutter & REST API" },
+          { label: "Fitur Utama", desc: "Eksplorasi lowongan magang, pengajuan, dan log aktivitas" }
+        ]
+      }
+    ]
+  },
+
+  // game space shooter
   {
     id: "space-defender",
     isPinned: true,
@@ -183,224 +313,4 @@ const POSTS_DATA = [
       }
     }
   },
-  {
-    id: "profile-card",
-    isPinned: true,
-    isCarousel: true,
-    likes: 138,
-    date: "5 HARI LALU",
-    title: "Gilang Rizqi Ramadhan // Tech Profile",
-    shortDesc: "Profil resmi, ringkasan keahlian, dan fokus rekayasa perangkat lunak.",
-    thumbnailType: "profile-art",
-    slides: [
-      {
-        type: "infographic",
-        title: "Gilang Rizqi Ramadhan",
-        subtitle: "D4 Teknik Informatika — Politeknik Negeri Jember",
-        tagline: "Software Engineer · Mobile, Web & Machine Learning",
-        items: [
-          { label: "Mobile Dev", desc: "Flutter, Dart, Provider, REST API, TFLite" },
-          { label: "Web Backend/Fullstack", desc: "Laravel, PHP, MySQL, JavaScript, Tailwind" },
-          { label: "Machine Learning", desc: "Python, TensorFlow, Keras, CNN, OpenCV" },
-          { label: "Tools & Deploy", desc: "Git, Laragon, Google Colab, Vercel, Netlify" }
-        ]
-      }
-    ],
-    details: {
-      background: "Kompilasi profil profesional dan fokus rekayasa teknologi saya. Berfokus pada integrasi model Machine Learning ke dalam ekosistem aplikasi mobile (Edge AI) dan pembangunan web application terstruktur.",
-      features: [
-        "Penguasaan multi-platform development dengan Flutter untuk iOS & Android",
-        "Arsitektur backend modular dengan Laravel dan database relasional teroptimasi",
-        "Riset terapan Convolutional Neural Network (CNN) untuk computer vision",
-        "Komitmen pada performa tinggi, clean architecture, dan pengalaman pengguna yang halus"
-      ],
-      role: "Software Engineer & Tech Enthusiast yang merancang sistem dari tahap riset data, perancangan antarmuka, hingga deployment ke cloud.",
-      hashtags: ["#SoftwareEngineer", "#MobileDeveloper", "#Flutter", "#Laravel", "#MachineLearning", "#PoliteknikNegeriJember"],
-      ctaButton: {
-        text: "Kirim Pesan via Email",
-        action: "copyEmail"
-      }
-    }
-  },
-  {
-    id: "herba-nusantara",
-    title: "Herba Nusantara — Ensiklopedia Tanaman Obat",
-    thumbnailType: "herba-art",
-    isCarousel: true,
-    likes: 84,
-    date: "JULI 2026",
-    description:
-      "Aplikasi mobile untuk mengenali dan mendokumentasikan tanaman herbal Indonesia secara offline & real-time menggunakan CNN MobileNetV2 (TensorFlow Lite).",
-    techStack: ["Flutter", "Dart", "Python", "TensorFlow Lite", "MobileNetV2 (CNN)"],
-    skills: [
-      "Mobile Development",
-      "Computer Vision",
-      "Image Classification",
-      "AI Integration",
-      "UI/UX Design"
-    ],
-    githubUrl: "https://github.com/lazqii/herba-nusantara-mobile.git",
-    slides: [
-      { image: "assets/herba-nusantara/herba-nusantara-1.webp" },
-      { image: "assets/herba-nusantara/herba-nusantara-2.webp" },
-      { image: "assets/herba-nusantara/herba-nusantara-3.webp" },
-      { image: "assets/herba-nusantara/herba-nusantara-4.webp" }
-    ]
-  },
-  {
-    id: "myenviro-app",
-    isPinned: false,
-    isCarousel: true,
-    likes: 142,
-    date: "2 MINGGU LALU",
-    title: "My Enviro Customer App (Internship)",
-    shortDesc: "Aplikasi mobile layanan pengelolaan lingkungan terpadu dengan Flutter, Provider, dan REST API Laravel.",
-    thumbnailType: "enviro-art",
-    slides: [
-      {
-        type: "mockup",
-        title: "My Enviro Customer",
-        tagline: "Eco-Service On-Demand Mobile Platform",
-        highlight: "Flutter · Provider · Laravel REST API",
-        icon: "♻️"
-      },
-      {
-        type: "intern-scope",
-        title: "Ruang Lingkup Proyek Magang",
-        items: [
-          "Pengembangan aplikasi frontend mobile selama periode magang (Ags – Des 2025)",
-          "Implementasi modul order pickup sampah daur ulang dan limbah terpilah",
-          "Integrasi sistem autentikasi aman dengan token JWT",
-          "Peta dan pelacakan status armada penjemputan secara berkala"
-        ]
-      },
-      {
-        type: "tech-deepdive",
-        title: "Kualitas & Performa Kode",
-        items: [
-          "State management efisien menggunakan Provider pattern untuk re-render minimal",
-          "Service layer terisolasi untuk penanganan network request dan error handling terpusat",
-          "Kolaborasi aktif bersama tim backend Laravel dan UI/UX Designer"
-        ]
-      }
-    ],
-    details: {
-      background: "Aplikasi ini mempermudah pelaku usaha dan rumah tangga dalam mengelola limbah secara bertanggung jawab, mendukung target keberlanjutan lingkungan hidup melalui teknologi mobile.",
-      features: [
-        "Pemesanan jadwal pickup limbah fleksibel disertai estimasi biaya otomatis",
-        "Riwayat transaksi terperinci dan unduh invoice digital",
-        "Notifikasi progres status penjemputan dari armada lapangan"
-      ],
-      role: "Mobile Developer Intern — Bertanggung jawab pada implementasi tampilan Flutter, konsumsi REST API, pengujian responsivitas pada berbagai tipe layar Android, dan refaktorisasi komponen.",
-      hashtags: ["#Flutter", "#MobileApp", "#Internship", "#MyEnviro", "#CleanTech", "#ProviderStateManagement"],
-      ctaButton: {
-        text: "Diskusikan Pengalaman Magang",
-        action: "copyEmail"
-      }
-    }
-  },
-  {
-    id: "siakad-laravel",
-    isPinned: false,
-    isCarousel: true,
-    likes: 119,
-    date: "3 MINGGU LALU",
-    title: "Sistem Informasi Akademik Kampus",
-    shortDesc: "Aplikasi web manajemen data akademik kampus berbasis Laravel dengan relasi Eloquent dan sistem RBAC.",
-    thumbnailType: "siakad-art",
-    slides: [
-      {
-        type: "mockup",
-        title: "SIAKAD Modern",
-        tagline: "Campus Academic Management Platform",
-        highlight: "Laravel · MySQL · Eloquent ORM · Bootstrap",
-        icon: "🎓"
-      },
-      {
-        type: "architecture",
-        title: "Fitur Manajemen Terpusat",
-        items: [
-          "Role-Based Access Control (RBAC): Administrator, Dosen, dan Mahasiswa",
-          "Manajemen Rencana Studi (KRS) dengan validasi prasyarat mata kuliah",
-          "Input nilai oleh dosen serta kalkulasi otomatis Indeks Prestasi (IPS/IPK)",
-          "Penjadwalan perkuliahan dengan deteksi bentrok ruangan dan waktu"
-        ]
-      },
-      {
-        type: "database",
-        title: "Struktur Database & Keamanan",
-        items: [
-          "Relasi Eloquent kompleks (One-to-Many, Many-to-Many via pivot tables)",
-          "Database migration & automated seeder untuk standardisasi environment pengujian",
-          "Proteksi CSRF, sanitasi input FormRequest, dan validasi sisi server yang ketat"
-        ]
-      }
-    ],
-    details: {
-      background: "Dikembangkan untuk memberikan solusi tata kelola administrasi akademik perguruan tinggi yang transparan, minim kesalahan manual, dan mudah dipelihara secara jangka panjang.",
-      features: [
-        "Dashboard analitik perolehan IPK rata-rata dan distribusi nilai mahasiswa",
-        "Ekspor laporan nilai, transkrip, dan daftar hadir ke format PDF dan Excel",
-        "Audit log aktivitas pengguna untuk menjamin integritas data penilaian"
-      ],
-      role: "Fullstack Web Developer — Merancang arsitektur basis data relasional, mengimplementasikan controller & model Eloquent, serta menyusun antarmuka Blade.",
-      hashtags: ["#Laravel", "#PHP", "#WebDevelopment", "#MySQL", "#EloquentORM", "#SIAKAD"],
-      ctaButton: {
-        text: "Tanyakan Arsitektur Sistem",
-        action: "copyEmail"
-      }
-    }
-  },
-  {
-    id: "hearts2hearts-story",
-    isPinned: false,
-    isCarousel: true,
-    likes: 195,
-    date: "1 BULAN LALU",
-    title: "Hearts2Hearts 1st Anniversary Scrollytelling",
-    shortDesc: "Website interaktif berbasis scrollytelling dan transisi sinematik untuk debut anniversary Hearts2Hearts.",
-    thumbnailType: "hearts-art",
-    slides: [
-      {
-        type: "mockup",
-        title: "Hearts2Hearts",
-        tagline: "1st Debut Anniversary Interactive Web",
-        highlight: "Scrollytelling · Vanilla JS · Intersection Observer · Netlify",
-        icon: "💖"
-      },
-      {
-        type: "creative-tech",
-        title: "Teknik Animasi & Interaksi",
-        items: [
-          "Scrollytelling dinamis yang menggerakkan elemen visual sinkron dengan scroll pengguna",
-          "Pemanfaatan Intersection Observer API native demi performa 60fps tanpa lagging",
-          "Komposisi audio-visual dan tipografi ekspresif bernuansa selebrasi",
-          "Transisi halaman mulus tanpa membebani memori browser"
-        ]
-      },
-      {
-        type: "deployment",
-        title: "Optimasi Aset & Deployment",
-        items: [
-          "Kompresi aset gambar dan media untuk waktu muat halaman sekejap",
-          "Responsif di seluruh ukuran layar smartphone, tablet, hingga monitor ultrawide",
-          "Penerapan continuous deployment (CI/CD) otomatis melalui platform Netlify"
-        ]
-      }
-    ],
-    details: {
-      background: "Sebuah karya perayaan kreatif yang memadukan storytelling naratif dengan rekayasa web interaktif, menghadirkan perjalanan emosional selama satu tahun pertama dalam format digital yang berkesan.",
-      features: [
-        "Narasi visual bertahap dengan efek parallax dan reveal yang presisi",
-        "Galeri interaktif lightbox dengan preview resolusi penuh",
-        "Dukungan sound effect opsional yang dapat dihidupkan/dimatikan dengan satu klik"
-      ],
-      role: "Creative Web Developer — Mengonsep tata visual, menulis script animasi JavaScript murni, dan mengoptimalkan performa web di Netlify.",
-      hashtags: ["#CreativeWeb", "#Scrollytelling", "#JavaScript", "#WebDesign", "#IntersectionObserver", "#Netlify"],
-      ctaButton: {
-        text: "Konsultasi Pembuatan Web Interaktif",
-        action: "copyEmail"
-      }
-    }
-  }
 ];
