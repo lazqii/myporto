@@ -224,56 +224,28 @@ const POSTS_DATA = [
   },
   {
     id: "herba-nusantara",
-    isPinned: false,
-    isCarousel: true,
-    likes: 173,
-    date: "1 MINGGU LALU",
-    title: "Herba Nusantara — AI Plant Recognition",
-    shortDesc: "Aplikasi Android ensiklopedia tanaman obat berbasis citra digital dengan Flutter dan Deep Learning CNN.",
+    title: "Herba Nusantara — Ensiklopedia Tanaman Obat",
     thumbnailType: "herba-art",
-    slides: [
-      {
-        type: "mockup",
-        title: "Herba Nusantara",
-        tagline: "Android Plant Recognition App",
-        highlight: "Flutter + MobileNetV2 + TensorFlow Lite",
-        icon: "🌿"
-      },
-      {
-        type: "pipeline",
-        title: "Pipeline Machine Learning",
-        items: [
-          "Dataset citra ribuan sampel daun tanaman obat khas Indonesia",
-          "Fine-tuning arsitektur MobileNetV2 untuk akurasi tinggi dan ukuran model ringan",
-          "Kuantisasi model ke format .tflite untuk inferensi instan on-device tanpa kuota",
-          "Integrasi ke Flutter via Camera stream dengan bounding box dan akurasi skor"
-        ]
-      },
-      {
-        type: "app-features",
-        title: "Fitur Ensiklopedia Lengkap",
-        items: [
-          "Deteksi tanaman seketika melalui bidikan kamera atau unggah foto galeri",
-          "Katalog komprehensif: nama latin, khasiat kesehatan, dan panduan pengolahan",
-          "Mode offline penuh untuk akses di area minim sinyal",
-          "Antarmuka bersih mengacu pada panduan Material 3"
-        ]
-      }
+    isCarousel: true,
+    likes: 84,
+    date: "JULI 2026",
+    description:
+      "Aplikasi mobile untuk mengenali dan mendokumentasikan tanaman herbal Indonesia secara offline & real-time menggunakan CNN MobileNetV2 (TensorFlow Lite).",
+    techStack: ["Flutter", "Dart", "Python", "TensorFlow Lite", "MobileNetV2 (CNN)"],
+    skills: [
+      "Mobile Development",
+      "Computer Vision",
+      "Image Classification",
+      "AI Integration",
+      "UI/UX Design"
     ],
-    details: {
-      background: "Dikembangkan sebagai Tugas Akhir untuk melestarikan kearifan lokal obat tradisional Indonesia melalui kecerdasan buatan, memudahkan masyarakat mengidentifikasi tanaman herbal di lingkungan sekitar.",
-      features: [
-        "Klasifikasi citra real-time dengan latency di bawah 120ms pada perangkat mobile standar",
-        "Informasi farmakologi ringkas dan panduan pemanfaatan obat herbal yang terverifikasi",
-        "Fitur bookmark tanaman favorit dan riwayat pemindaian pengguna"
-      ],
-      role: "Mobile & Machine Learning Engineer — Mengumpulkan dataset, melatih model CNN dengan Python/Keras, mengonversi ke TFLite, dan membangun antarmuka Flutter.",
-      hashtags: ["#Flutter", "#AndroidApp", "#DeepLearning", "#TensorFlow", "#MobileNetV2", "#ComputerVision"],
-      ctaButton: {
-        text: "Hubungi Pengembang untuk Demo",
-        action: "copyEmail"
-      }
-    }
+    githubUrl: "https://github.com/lazqii/herba-nusantara-mobile.git",
+    slides: [
+      { image: "assets/herba-nusantara/herba-nusantara-1.webp" },
+      { image: "assets/herba-nusantara/herba-nusantara-2.webp" },
+      { image: "assets/herba-nusantara/herba-nusantara-3.webp" },
+      { image: "assets/herba-nusantara/herba-nusantara-4.webp" }
+    ]
   },
   {
     id: "myenviro-app",

@@ -320,6 +320,21 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function generateCardVisual(post) {
+    if (post.thumbnailImage) {
+      return `
+        <img src="${post.thumbnailImage}" alt="${post.title}" loading="lazy"
+             style="width:100%; height:100%; object-fit:cover;" />
+      `;
+    }
+
+    const coverPhoto = post.slides?.[0]?.image || post.thumbnailImage;
+    if (coverPhoto) {
+      return `
+        <img src="${coverPhoto}" alt="${post.title}" class="feed-grid-photo" loading="lazy"
+             style="width:100%; height:100%; object-fit:cover; display:block;" />
+      `;
+    }
+
     switch (post.thumbnailType) {
       case "game-art":
         return `
@@ -463,46 +478,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let slidesHtml = "";
     slides.forEach((slide) => {
-      slidesHtml += `
-        <div class="carousel-slide-block">
-          ${slide.badge ? `<div class="dialog-slide-badge">${slide.badge}</div>` : ''}
-          <div class="dialog-slide-title">${slide.title}</div>
-          ${slide.tagline ? `<div class="dialog-slide-sub">${slide.tagline}</div>` : ''}
-          ${slide.subtitle ? `<div class="dialog-slide-sub">${slide.subtitle}</div>` : ''}
+      if (slide.image) {
+        slidesHtml += `
+          <div class="carousel-slide-block has-photo">
+            <img src="${slide.image}" alt="${slide.title || currentModalPost.title}" class="dialog-slide-photo" loading="lazy" />
+            ${slide.caption ? `<div class="dialog-photo-caption">${slide.caption}</div>` : ''}
+          </div>
+        `;
+      } else {
+        slidesHtml += `
+          <div class="carousel-slide-block">
+            ${slide.badge ? `<div class="dialog-slide-badge">${slide.badge}</div>` : ''}
+            <div class="dialog-slide-title">${slide.title}</div>
+            ${slide.tagline ? `<div class="dialog-slide-sub">${slide.tagline}</div>` : ''}
+            ${slide.subtitle ? `<div class="dialog-slide-sub">${slide.subtitle}</div>` : ''}
 
-          ${slide.sprite ? `
-            <div style="margin: 12px 0;">
-              <img src="${slide.sprite}" alt="Sprite" style="width: 68px; height: 68px; margin: 0 auto; image-rendering: pixelated; filter: drop-shadow(0 0 16px #38bdf8);" />
-            </div>
-          ` : ''}
+            ${slide.sprite ? `
+              <div style="margin: 12px 0;">
+                <img src="${slide.sprite}" alt="Sprite" style="width: 68px; height: 68px; margin: 0 auto; image-rendering: pixelated; filter: drop-shadow(0 0 16px #38bdf8);" />
+              </div>
+            ` : ''}
 
-          ${slide.stats ? `
-            <div style="font-size:0.82rem; color:#facc15; font-weight:700; margin-bottom:12px;">
-              ${slide.stats}
-            </div>
-          ` : ''}
+            ${slide.stats ? `
+              <div style="font-size:0.82rem; color:#facc15; font-weight:700; margin-bottom:12px;">
+                ${slide.stats}
+              </div>
+            ` : ''}
 
-          ${slide.highlight ? `
-            <div style="font-size:0.82rem; background:rgba(0,149,246,0.15); border:1px solid rgba(0,149,246,0.3); padding:6px 12px; border-radius:6px; margin-bottom:12px; color:#38bdf8; font-weight:600;">
-              ${slide.highlight}
-            </div>
-          ` : ''}
+            ${slide.highlight ? `
+              <div style="font-size:0.82rem; background:rgba(0,149,246,0.15); border:1px solid rgba(0,149,246,0.3); padding:6px 12px; border-radius:6px; margin-bottom:12px; color:#38bdf8; font-weight:600;">
+                ${slide.highlight}
+              </div>
+            ` : ''}
 
-          ${slide.items ? `
-            <ul class="dialog-slide-list">
-              ${slide.items.map(it => `
-                <li>${typeof it === 'object' ? `<strong>${it.label}:</strong> ${it.desc}` : it}</li>
-              `).join('')}
-            </ul>
-          ` : ''}
+            ${slide.items ? `
+              <ul class="dialog-slide-list">
+                ${slide.items.map(it => `
+                  <li>${typeof it === 'object' ? `<strong>${it.label}:</strong> ${it.desc}` : it}</li>
+                `).join('')}
+              </ul>
+            ` : ''}
 
-          ${slide.ctaDirect ? `
-            <a href="${slide.ctaDirect}" target="_blank" rel="noopener" class="dock-full-btn" style="margin-top:14px; max-width:280px;">
-              Buka Game Space Defender 🚀
-            </a>
-          ` : ''}
-        </div>
-      `;
+            ${slide.ctaDirect ? `
+              <a href="${slide.ctaDirect}" target="_blank" rel="noopener" class="dock-full-btn" style="margin-top:14px; max-width:280px;">
+                Buka Game Space Defender 🚀
+              </a>
+            ` : ''}
+          </div>
+        `;
+      }
     });
 
     const hasNav = slides.length > 1;
@@ -562,6 +586,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const isSaved = savedPostIds.has(post.id);
     const totalLikes = post.likes + (isLiked ? 1 : 0);
 
+    const descText = post.description || post.shortDesc || "";
+    const techList = Array.isArray(post.techStack) ? post.techStack : [];
+    const skillList = Array.isArray(post.skills) ? post.skills : [];
+    const repoLink = post.githubUrl || post.details?.ctaButton?.url || "";
+    const ctaText = post.githubUrl ? "Lihat Repository GitHub" : (post.details?.ctaButton?.text || "Buka Tautan");
+
     dialogInfoCol.innerHTML = `
       <!-- Account Subheader -->
       <div class="dialog-account-bar">
@@ -571,49 +601,58 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <button class="dock-icon-btn" id="dialogCopyLinkBtn" title="Salin Tautan">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <circle cx="5" cy="12" r="2"></circle>
             <circle cx="12" cy="12" r="2"></circle>
             <circle cx="19" cy="12" r="2"></circle>
-            <circle cx="5" cy="12" r="2"></circle>
           </svg>
         </button>
       </div>
 
-      <!-- Scrollable Caption Details -->
+      <!-- Scrollable Project Info -->
       <div class="dialog-scroll-caption">
         <div>
           <span style="font-weight:700; margin-right:6px;">lazqii</span>
-          <span><strong>${post.title}</strong> — ${post.shortDesc}</span>
+          <strong>${post.title}</strong>
         </div>
 
-        <div>
-          <div style="font-size:0.75rem; font-weight:700; color:var(--ig-text-secondary); text-transform:uppercase; margin-bottom:4px;">
-            // Latar Belakang &amp; Tujuan
+        ${descText ? `<p style="color:var(--ig-text); line-height:1.55;">${descText}</p>` : ''}
+
+        ${techList.length > 0 ? `
+          <div>
+            <div class="meta-section-label">Tech Stack</div>
+            <div class="meta-pill-group">
+              ${techList.map(item => `<span class="meta-pill tech">${item}</span>`).join('')}
+            </div>
           </div>
-          <p>${post.details.background}</p>
-        </div>
+        ` : ''}
 
-        <div>
-          <div style="font-size:0.75rem; font-weight:700; color:var(--ig-text-secondary); text-transform:uppercase; margin-bottom:4px;">
-            // Fitur Utama
+        ${skillList.length > 0 ? `
+          <div>
+            <div class="meta-section-label">Skill</div>
+            <div class="meta-pill-group">
+              ${skillList.map(item => `<span class="meta-pill skill">${item}</span>`).join('')}
+            </div>
           </div>
-          <ul class="dialog-slide-list" style="margin-top:4px;">
-            ${post.details.features.map(f => `<li>${f}</li>`).join('')}
-          </ul>
-        </div>
+        ` : ''}
 
-        <div>
-          <div style="font-size:0.75rem; font-weight:700; color:var(--ig-text-secondary); text-transform:uppercase; margin-bottom:4px;">
-            // Peran &amp; Implementasi Teknis
+        ${post.details?.background ? `
+          <div>
+            <div class="meta-section-label">Latar Belakang</div>
+            <p>${post.details.background}</p>
           </div>
-          <p>${post.details.role}</p>
-        </div>
+        ` : ''}
 
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
-          ${post.details.hashtags.map(t => `<span style="color:var(--ig-blue); font-size:0.85rem;">${t}</span>`).join('')}
-        </div>
+        ${Array.isArray(post.details?.features) ? `
+          <div>
+            <div class="meta-section-label">Fitur Utama</div>
+            <ul class="dialog-slide-list" style="margin-top:4px;">
+              ${post.details.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
 
-        <div style="font-size:0.72rem; color:var(--ig-text-muted); text-transform:uppercase; margin-top:6px;">
-          ${post.date}
+        <div style="font-size:0.72rem; color:var(--ig-text-muted); text-transform:uppercase; margin-top:4px;">
+          ${post.date || ""}
         </div>
       </div>
 
@@ -627,7 +666,7 @@ document.addEventListener("DOMContentLoaded", () => {
               </svg>
             </button>
 
-            <button class="dock-icon-btn" id="dialogCommentBtn" title="Komentar">
+            <button class="dock-icon-btn" id="dialogCommentBtn" title="Kirim Pesan">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
@@ -652,10 +691,10 @@ document.addEventListener("DOMContentLoaded", () => {
           Disukai oleh <strong>robby_dwijayanto</strong> dan <strong>${totalLikes} lainnya</strong>
         </div>
 
-        ${post.details.ctaButton ? `
-          <button class="dock-full-btn" id="dialogCtaBtn">
-            ${post.details.ctaButton.text}
-          </button>
+        ${repoLink ? `
+          <a href="${repoLink}" target="_blank" rel="noopener" class="dock-full-btn">
+            <span>${ctaText}</span>
+          </a>
         ` : ''}
       </div>
     `;
@@ -694,7 +733,6 @@ document.addEventListener("DOMContentLoaded", () => {
       localStorage.setItem("lazqii_saved_posts", JSON.stringify([...savedPostIds]));
     });
 
-    // Share & Copy
     const shareAction = () => {
       const shareUrl = `${window.location.origin}${window.location.pathname}#${post.id}`;
       navigator.clipboard.writeText(shareUrl).then(() => {
@@ -705,17 +743,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("dialogShareBtn").addEventListener("click", shareAction);
     document.getElementById("dialogCopyLinkBtn").addEventListener("click", shareAction);
     document.getElementById("dialogCommentBtn").addEventListener("click", copyEmailToClipboard);
-
-    const ctaBtn = document.getElementById("dialogCtaBtn");
-    if (ctaBtn) {
-      ctaBtn.addEventListener("click", () => {
-        if (post.details.ctaButton.action === "copyEmail") {
-          copyEmailToClipboard();
-        } else if (post.details.ctaButton.url) {
-          window.open(post.details.ctaButton.url, "_blank", "noopener");
-        }
-      });
-    }
   }
 
   // ============================================================
