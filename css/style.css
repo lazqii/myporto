@@ -1278,6 +1278,25 @@ svg {
 
 @media (max-width: 768px) {
 
+  .modal-mobile-header {
+    display: flex !important;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: var(--ig-bg);
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+
+  #modalMobileBackBtn,
+  #storyCloseBtn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+    cursor: pointer;
+  }
+
   .desktop-sidebar,
   .desktop-footer {
     display: none;

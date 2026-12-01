@@ -443,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   // 6. POST DETAIL MODAL (RESPONSIVE 2-COL / MOBILE)
   // ============================================================
-  function openPostDetail(postId) {
+  function openPostDetail(postId, pushHistory = true) {
     const post = POSTS_DATA.find(p => p.id === postId);
     if (!post) return;
 
@@ -455,12 +455,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     postModal.classList.add("active");
     document.body.style.overflow = "hidden";
+
+    if (pushHistory) {
+      if (history.state?.modal === "story") {
+        history.replaceState({ modal: "post", postId }, "", `#${postId}`);
+      } else if (history.state?.modal !== "post") {
+        history.pushState({ modal: "post", postId }, "", `#${postId}`);
+      }
+    }
   }
 
-  function closePostDetail() {
+  function closePostDetail(fromPopState = false) {
+    if (!postModal.classList.contains("active")) return;
     postModal.classList.remove("active");
     document.body.style.overflow = "";
     currentModalPost = null;
+
+    if (!fromPopState && history.state?.modal === "post") {
+      history.back();
+    }
+  }
+
+  if (modalCloseOutsideBtn) modalCloseOutsideBtn.addEventListener("click", () => closePostDetail(false));
+  if (modalMobileBackBtn) modalMobileBackBtn.addEventListener("click", () => closePostDetail(false));
+
+  if (postModal) {
+    postModal.addEventListener("click", (e) => {
+      if (e.target === postModal) closePostDetail(false);
+    });
   }
 
   if (modalCloseOutsideBtn) modalCloseOutsideBtn.addEventListener("click", closePostDetail);
@@ -748,7 +770,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   // 7. INTERACTIVE STORY VIEWER
   // ============================================================
-  function openStoryViewer(highlightIdx = 0, slideIdx = 0) {
+  function openStoryViewer(highlightIdx = 0, slideIdx = 0, pushHistory = true) {
     if (highlightIdx < 0 || highlightIdx >= HIGHLIGHTS_DATA.length) return;
     currentHighlightIndex = highlightIdx;
     currentStorySlideIndex = slideIdx;
@@ -756,16 +778,35 @@ document.addEventListener("DOMContentLoaded", () => {
     storyViewer.classList.add("active");
     document.body.style.overflow = "hidden";
 
+    if (pushHistory && history.state?.modal !== "story") {
+      history.pushState({ modal: "story" }, "", "#story");
+    }
+
     loadStorySlide();
   }
 
-  function closeStoryViewer() {
+  function closeStoryViewer(fromPopState = false) {
+    if (!storyViewer.classList.contains("active")) return;
     stopStoryTimer();
     storyViewer.classList.remove("active");
     document.body.style.overflow = "";
+
+    if (!fromPopState && history.state?.modal === "story") {
+      history.back();
+    }
   }
 
-  if (storyCloseBtn) storyCloseBtn.addEventListener("click", closeStoryViewer);
+  if (storyCloseBtn) storyCloseBtn.addEventListener("click", () => closeStoryViewer(false));
+
+  // Tangkap tombol Back bawaan HP / browser agar kembali ke profil
+  window.addEventListener("popstate", () => {
+    if (storyViewer && storyViewer.classList.contains("active")) {
+      closeStoryViewer(true);
+    }
+    if (postModal && postModal.classList.contains("active")) {
+      closePostDetail(true);
+    }
+  });
 
   function loadStorySlide() {
     stopStoryTimer();
