@@ -418,6 +418,15 @@ svg {
   transform: scale(0.98);
 }
 
+.btn-action-ig.btn-follow {
+  background-color: #4a5df9;
+  color: #ffffff;
+}
+
+.btn-action-ig.btn-follow:hover {
+  background-color: #3b4de0;
+}
+
 /* --- STORY HIGHLIGHTS (SOROTAN) --- */
 .highlights-section {
   margin-bottom: 10px;

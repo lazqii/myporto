@@ -6,8 +6,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // --- STATE ---
-  const EMAIL_ADDRESS = "gilangrizqiramadhan@gmail.com";
-  let isFollowing = true;
+  const EMAIL_ADDRESS = "[EMAIL_ADDRESS]";
+  let isFollowing = false;
   let isBioTranslated = false;
   let activeTab = "grid"; // 'grid' | 'repost' | 'tagged'
 
@@ -109,38 +109,41 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   // 3. HEADER & BUTTON INTERACTIONS
   // ============================================================
-  if (translateBtn) {
-    translateBtn.addEventListener("click", () => {
-      isBioTranslated = !isBioTranslated;
-      if (isBioTranslated) {
-        bioText.textContent = PROFILE_DATA.bioTranslated;
-        translateBtn.textContent = "Lihat teks asli";
-      } else {
-        bioText.textContent = PROFILE_DATA.bioOriginal;
-        translateBtn.textContent = "Lihat terjemahan";
-      }
-    });
+  const INSTAGRAM_URL = "https://www.instagram.com/lazqii";
+
+  function renderFollowButton() {
+    if (!followBtn) return;
+    if (isFollowing) {
+      followBtn.classList.remove("btn-follow");
+      followBtn.classList.add("btn-following");
+      followBtn.style.backgroundColor = "";
+      followBtn.style.color = "";
+      followBtn.innerHTML = `
+        <span>Mengikuti</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      `;
+    } else {
+      followBtn.classList.remove("btn-following");
+      followBtn.classList.add("btn-follow");
+      followBtn.style.backgroundColor = "#4a5df9";
+      followBtn.style.color = "#ffffff";
+      followBtn.innerHTML = `<span>Ikuti</span>`;
+    }
   }
 
-  // Follow Button Toggle (Sesuai style Instagram Web)
+  renderFollowButton();
+
   if (followBtn) {
     followBtn.addEventListener("click", () => {
-      isFollowing = !isFollowing;
-      if (isFollowing) {
-        followBtn.style.backgroundColor = "";
-        followBtn.style.color = "";
-        followBtn.innerHTML = `
-          <span>Mengikuti</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        `;
-        showToast("Mengikuti @lazqii ✓");
+      if (!isFollowing) {
+        isFollowing = true;
+        renderFollowButton();
+        window.open(INSTAGRAM_URL, "_blank", "noopener");
       } else {
-        followBtn.style.backgroundColor = "#4a5df9";
-        followBtn.style.color = "#ffffff";
-        followBtn.innerHTML = `<span>Ikuti</span>`;
-        showToast("Batal mengikuti @lazqii");
+        isFollowing = false;
+        renderFollowButton();
       }
     });
   }
@@ -150,58 +153,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (desktopDotsBtn) {
     desktopDotsBtn.addEventListener("click", () => {
-      const shareUrl = window.location.href;
-      navigator.clipboard.writeText(shareUrl).then(() => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
         showToast("Tautan profil @lazqii disalin! 📋");
       });
     });
   }
 
-  // Mobile Top Bar
-  if (mobileBackBtn) {
-    mobileBackBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("Berada di profil @lazqii");
-    });
-  }
-
-  if (mobileBellBtn) {
-    mobileBellBtn.addEventListener("click", () => {
-      showToast("Pemberitahuan postingan aktif 🔔");
-    });
-  }
-
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener("click", () => {
-      const shareUrl = window.location.href;
-      navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast("Tautan profil @lazqii disalin! 📋");
-      });
-    });
-  }
-
-  // Desktop Sidebar Links
-  if (desktopSearchBtn) {
-    desktopSearchBtn.addEventListener("click", () => {
-      showToast("Eksplorasi Proyek: Flutter, Laravel, CNN, HTML5 Game");
-    });
-  }
-
-  if (desktopMsgBtn) {
-    desktopMsgBtn.addEventListener("click", copyEmailToClipboard);
-  }
-
-  if (desktopNotifBtn) {
-    desktopNotifBtn.addEventListener("click", () => {
-      showToast("Notifikasi: Space Defender telah dirilis 🚀");
-    });
-  }
-
-  if (desktopMoreBtn) {
-    desktopMoreBtn.addEventListener("click", copyEmailToClipboard);
-  }
-
-  // Avatar klik buka Sorotan
+  // Avatar klik buka Sorotan Wisuda
   if (avatarStoryTrigger) {
     avatarStoryTrigger.addEventListener("click", () => {
       openStoryViewer(0, 0);
