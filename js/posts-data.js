@@ -30,98 +30,15 @@ const PROFILE_DATA = {
 
 const HIGHLIGHTS_DATA = [
   {
-    id: "sorotan-game",
-    title: "Sorotan",
-    iconType: "image",
-    iconSrc: "assets/spaceship.png",
-    slides: [
-      {
-        id: "game-1",
-        badge: "GAME RELEASE",
-        title: "Space Defender",
-        subtitle: "Arcade Space Shooter Browser Game",
-        content: "Game vertical shooter 2D berbasis HTML5 Canvas murni. Hadir dengan 5 senjata bertingkat, wave progresif, pertarungan boss masif, dan sistem Fusion Weapon legendaris!",
-        highlightBox: "⚡ Tanpa install · Ringan 60 FPS · Support Mobile Joystick & PC Keyboard",
-        ctaText: "MAIN SEKARANG 🚀",
-        ctaLink: "https://spaceshooter.lazqii.my.id",
-        bgGradient: "linear-gradient(135deg, #090e17 0%, #172554 50%, #1e1b4b 100%)",
-        sprite: "assets/spaceship.png"
-      }
-    ]
-  },
-  {
-    id: "about",
-    title: "ABOUT",
+    id: "wisuda",
+    title: "Wisuda",
     iconType: "emoji",
-    iconText: "👨‍💻",
+    iconText: "🎓",
     slides: [
       {
-        id: "about-1",
-        badge: "BIODATA",
-        title: "Gilang Rizqi Ramadhan",
-        subtitle: "Software Engineer · Mobile, Web & ML",
-        content: "Mahasiswa D4 Teknik Informatika di Politeknik Negeri Jember. Berfokus pada pembangunan solusi perangkat lunak yang andal, scalable, dan memberikan dampak nyata bagi pengguna.",
-        highlightBox: "📍 Berdomisili di Jember, Jawa Timur, Indonesia.",
-        ctaText: "SALIN EMAIL 📋",
-        ctaAction: "copyEmail",
-        bgGradient: "linear-gradient(135deg, #18181b 0%, #27272a 100%)"
-      }
-    ]
-  },
-  {
-    id: "skills",
-    title: "SKILLS",
-    iconType: "emoji",
-    iconText: "⚡",
-    slides: [
-      {
-        id: "skills-1",
-        badge: "TECH LOADOUT",
-        title: "Mobile & Web Development",
-        subtitle: "Flutter · Laravel · Python",
-        content: "Spesialisasi aplikasi Android/iOS dengan Flutter (Provider, REST API, TFLite), backend Laravel (PHP, Eloquent ORM, MySQL), dan Deep Learning Computer Vision (TensorFlow, CNN, OpenCV).",
-        highlightBox: "📱 Flutter, Dart, Laravel, PHP, Python, TensorFlow, Git",
-        ctaText: "LIHAT PROYEK HERBA",
-        ctaAction: "openPost:herba-nusantara",
-        bgGradient: "linear-gradient(135deg, #022c22 0%, #064e3b 100%)"
-      }
-    ]
-  },
-  {
-    id: "experience",
-    title: "EXPERIENCE",
-    iconType: "emoji",
-    iconText: "💼",
-    slides: [
-      {
-        id: "exp-1",
-        badge: "PENGALAMAN KERJA",
-        title: "Mobile Developer Intern",
-        subtitle: "My Enviro · Ags – Des 2025",
-        content: "Merancang dan mengimplementasikan aplikasi mobile pelanggan My Enviro menggunakan Flutter. Mengintegrasikan endpoint API Laravel backend, optimasi performa, dan pengelolaan state.",
-        highlightBox: "🌱 Digitalisasi layanan pengelolaan limbah ramah lingkungan.",
-        ctaText: "BACA STUDI KASUS",
-        ctaAction: "openPost:myenviro-app",
-        bgGradient: "linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%)"
-      }
-    ]
-  },
-  {
-    id: "contact",
-    title: "CONTACT",
-    iconType: "emoji",
-    iconText: "📬",
-    slides: [
-      {
-        id: "contact-1",
-        badge: "GET IN TOUCH",
-        title: "Mari Terhubung",
-        subtitle: "Kolaborasi & Peluang Kerja",
-        content: "Terbuka untuk diskusi proyek freelance, peluang kerja penuh waktu, maupun kolaborasi teknologi.",
-        highlightBox: "✉️ gilangrizqiramadhan@gmail.com",
-        ctaText: "SALIN EMAIL 📋",
-        ctaAction: "copyEmail",
-        bgGradient: "linear-gradient(135deg, #1c1917 0%, #292524 100%)"
+        image: "assets/highlight/wisuda.webp",
+        caption: "Wisuda D4 Teknik Informatika — Politeknik Negeri Jember 🎓",
+        date: "7 Nov 2026"
       }
     ]
   }

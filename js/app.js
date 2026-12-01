@@ -793,35 +793,53 @@ document.addEventListener("DOMContentLoaded", () => {
       storyProgressWrapper.appendChild(seg);
     }
 
-    storyTimeAgo.textContent = `${hl.title} • 1d`;
-    storyContentBody.style.background = slide.bgGradient || "linear-gradient(135deg, #18181b 0%, #27272a 100%)";
+    storyTimeAgo.textContent = slide.date ? `${hl.title} • ${slide.date}` : hl.title;
 
-    storyContentBody.innerHTML = `
-      ${slide.sprite ? `
-        <div style="margin-bottom: 18px;">
-          <img src="${slide.sprite}" alt="Sprite" style="width: 76px; height: 76px; margin: 0 auto; image-rendering: pixelated; filter: drop-shadow(0 0 18px #38bdf8);" />
-        </div>
-      ` : ''}
+    if (slide.image) {
+      storyContentBody.style.background = "#000";
+      storyContentBody.style.padding = "0";
+      storyContentBody.innerHTML = `
+        <img src="${slide.image}" alt="${hl.title}"
+             style="width:100%; height:100%; object-fit:cover; display:block;" />
+        ${slide.caption ? `
+          <div style="position:absolute; bottom:24px; left:16px; right:16px; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); padding:10px 14px; border-radius:10px; font-size:0.84rem; line-height:1.45; color:#fff; text-align:center;">
+            ${slide.caption}
+          </div>
+        ` : ''}
+      `;
+    } else {
+      storyContentBody.style.padding = "";
+      storyContentBody.style.background = slide.bgGradient || "linear-gradient(135deg, #18181b 0%, #27272a 100%)";
 
-      <div style="font-size:0.7rem; font-weight:800; letter-spacing:1px; color:#facc15; margin-bottom:8px; text-transform:uppercase; background:rgba(0,0,0,0.5); padding:3px 10px; border-radius:12px;">
-        ${slide.badge}
-      </div>
-      <h2 style="font-size:1.55rem; font-weight:800; margin-bottom:6px; line-height:1.2;">${slide.title}</h2>
-      <div style="font-size:0.92rem; color:rgba(255,255,255,0.85); margin-bottom:14px; font-weight:600;">${slide.subtitle}</div>
-      <p style="font-size:0.88rem; line-height:1.55; color:rgba(255,255,255,0.95); margin-bottom:16px; max-width:320px;">${slide.content}</p>
+      storyContentBody.innerHTML = `
+        ${slide.sprite ? `
+          <div style="margin-bottom: 18px;">
+            <img src="${slide.sprite}" alt="Sprite" style="width: 76px; height: 76px; margin: 0 auto; image-rendering: pixelated; filter: drop-shadow(0 0 18px #38bdf8);" />
+          </div>
+        ` : ''}
 
-      ${slide.highlightBox ? `
-        <div style="background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.2); padding:10px 14px; border-radius:8px; font-size:0.8rem; font-weight:600; margin-bottom:18px; max-width:320px;">
-          ${slide.highlightBox}
-        </div>
-      ` : ''}
+        ${slide.badge ? `
+          <div style="font-size:0.7rem; font-weight:800; letter-spacing:1px; color:#facc15; margin-bottom:8px; text-transform:uppercase; background:rgba(0,0,0,0.5); padding:3px 10px; border-radius:12px;">
+            ${slide.badge}
+          </div>
+        ` : ''}
+        ${slide.title ? `<h2 style="font-size:1.55rem; font-weight:800; margin-bottom:6px; line-height:1.2;">${slide.title}</h2>` : ''}
+        ${slide.subtitle ? `<div style="font-size:0.92rem; color:rgba(255,255,255,0.85); margin-bottom:14px; font-weight:600;">${slide.subtitle}</div>` : ''}
+        ${slide.content ? `<p style="font-size:0.88rem; line-height:1.55; color:rgba(255,255,255,0.95); margin-bottom:16px; max-width:320px;">${slide.content}</p>` : ''}
 
-      ${slide.ctaText ? `
-        <button class="story-action-btn" id="storyActionBtn">
-          ${slide.ctaText}
-        </button>
-      ` : ''}
-    `;
+        ${slide.highlightBox ? `
+          <div style="background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.2); padding:10px 14px; border-radius:8px; font-size:0.8rem; font-weight:600; margin-bottom:18px; max-width:320px;">
+            ${slide.highlightBox}
+          </div>
+        ` : ''}
+
+        ${slide.ctaText ? `
+          <button class="story-action-btn" id="storyActionBtn">
+            ${slide.ctaText}
+          </button>
+        ` : ''}
+      `;
+    }
 
     const ctaBtn = document.getElementById("storyActionBtn");
     if (ctaBtn) {
