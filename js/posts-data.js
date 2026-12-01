@@ -239,21 +239,12 @@ const POSTS_DATA = [
       "API Consumption",
       "Git Workflow"
     ],
-    githubUrl: "https://github.com/lazqii",
+    // githubUrl: "https://github.com/lazqii",
     slides: [
-      // Hapus slide teks di bawah dan aktifkan baris image berikut setelah PNG siap:
-      // { image: "assets/projects/internify-1.png" },
-      // { image: "assets/projects/internify-2.png" },
-      // { image: "assets/projects/internify-3.png" },
-      {
-        badge: "TEAM MOBILE PROJECT",
-        title: "Internify",
-        subtitle: "Aplikasi Manajemen & Informasi Magang",
-        items: [
-          { label: "Pengembangan", desc: "Kolaborasi tim menggunakan Flutter & REST API" },
-          { label: "Fitur Utama", desc: "Eksplorasi lowongan magang, pengajuan, dan log aktivitas" }
-        ]
-      }
+      { image: "assets/internify/internify-1.webp" },
+      { image: "assets/internify/internify-2.webp" },
+      { image: "assets/internify/internify-3.webp" },
+      { image: "assets/internify/internify-4.webp" },
     ]
   },
 
